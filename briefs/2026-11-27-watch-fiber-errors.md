@@ -52,3 +52,7 @@ These are the analyst's proposals for the planner to check against the code and 
 - Change only `gp/events.janet` and `test/events.janet`. Not twm, not Rounds.
 - No release or tag; no push unless the keeper asks.
 - Commits carry `Brief: briefs/2026-11-27-watch-fiber-errors.md`, `Drafted-by:` with the model and version, and `Refs: D-006`.
+
+## Note, 2026-11-27: dropped
+
+The fix was carried out and then dropped by the keeper. A fiber that does not trap its own error posts nothing to its supervisor, so gp would have had to run every watch's fiber nested in a trapping wrapper. That makes the fiber uncancellable from outside (`cannot cancel non-task fiber`), and it swaps Janet's stack trace for one line through `:on-error`. It costs two fibers per watch, for a gain only to a user who forgets a `try`. A watch's fiber traps its own errors, as Rounds' does. D-006 is withdrawn.
